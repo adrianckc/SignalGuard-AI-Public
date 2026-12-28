@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KdNEoYtgUFyoczt/FDS8UHmWYpZHpHrAJrLIf4WRW1U='; style-src 'sha256-JUblRJfEoo5JKHHK5EqcIETMYyc+z4pKyVs0nGBQ53M='; img-src 'none'; font-src 'none'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalGuard AI v1.9 · Offline investigation demo</title>
+<style>:root{color-scheme:light;--navy:#10273b;--ink:#132f42;--gray:#4d6272;--muted:#596e7c;--edge:#d3dfe3;--back:#f1f5f6;--teal:#00695e;--wash:#e3f4ef;--amber:#794307;--sand:#fdf1dc;--blue:#25547e;--ice:#eaf2fa;--white:#fff;font:16px/1.46 "Segoe UI",system-ui,"Microsoft JhengHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back)}
+button,select{font:inherit;color:inherit;cursor:pointer;font-weight:600;max-width:100%}
+button{padding:9px 14px;border:1px solid var(--edge);border-radius:7px;background:#fff;font-size:.92rem;min-height:40px;transition:background .14s ease,border-color .14s ease}
+button:disabled{cursor:default;opacity:.55}
+button:not([disabled]):hover{border-color:#7ca19f;background:#f1faf8}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #bd5900;outline-offset:3px}
+.wrap{width:min(1190px,calc(100% - 72px));margin-inline:auto}
+header{color:white;background:var(--navy);box-shadow:inset 0 -1px #253d51}
+.nav,.brand,.nav-right,.row,.spread,footer,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav,.spread,footer{justify-content:space-between}
+.nav{min-height:76px}
+.brand{font-weight:680;letter-spacing:-1.1px;font-size:1.63rem;gap:11px;flex-wrap:nowrap}
+.brand span,.brand svg{color:#6adebf}
+.brand small{font-size:.82rem;font-weight:600;color:#bcceD9;letter-spacing:.25px;align-self:center;margin-top:5px}
+#badge{display:flex;align-items:center;gap:9px;font-size:.9rem;color:#c0d3db}
+#badge:before{content:"";background:#6adebf;width:8px;height:8px;border-radius:50%}
+#language{background:transparent;color:white;border-color:#758c9b;font-weight:500;min-height:35px;padding:6px 14px;margin-left:12px}
+#language:hover{background:#26445a}
+#language:focus-visible{outline-color:#6adebf}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25}
+h1{font-size:clamp(1.53rem,2.35vw,2.12rem);font-weight:675;letter-spacing:-.8px;margin:5px 0 7px}
+:lang(zh-HK) h1{letter-spacing:.25px}
+h2{font-size:1.18rem;font-weight:650;letter-spacing:-.2px}
+h3{font-size:1.02rem}
+p{color:var(--gray)}
+.eyebrow,.label{font-size:.75rem;font-weight:700;letter-spacing:1.05px;text-transform:uppercase;color:var(--teal)}
+.label{display:block;color:var(--muted);letter-spacing:.68px;font-size:.76rem;margin-bottom:6px}
+.micro{font-size:.84rem;color:var(--muted);line-height:1.52}
+.head{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:26px 0 22px}
+.lead{max-width:750px}
+.context{font-size:.97rem}
+.pick{display:grid;grid-template-columns:minmax(162px,auto) minmax(160px,auto);gap:14px;align-items:end}
+select{appearance:auto;padding:9px 9px 9px 11px;background:white;border:1px solid #b8cbd1;border-radius:7px;font-size:.93rem;min-height:43px;width:100%}
+.switch{gap:3px;border:1px solid #cddade;background:#eef3f5;border-radius:8px;padding:3px;flex-wrap:nowrap}
+.switch button{border-color:transparent;background:transparent;padding:6px 13px;min-height:34px;color:#486072;white-space:normal;font-size:.88rem;flex:1 1 auto}
+.switch button[aria-pressed=true]{color:var(--teal);background:white;border:1px solid #cddedc;box-shadow:0 1px 2px #19354a14}
+.switch button:not([aria-pressed=true]):hover{background:#e3ecec}
+.desk{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);background:white;border:1px solid #cbdadd;box-shadow:0 5px 16px #142f4607;border-radius:13px}
+.stream,.assessment{padding:25px 27px;min-width:0}
+.assessment{border-left:1px solid var(--edge)}
+.streamhead{margin-bottom:14px}
+.snap{display:flex;gap:0;align-items:center;background:var(--navy);border-radius:9px;padding:6px;position:relative}
+.snap button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:transparent;color:#dce6ed;line-height:1.25;border:0}
+.snap button[aria-pressed=true]{background:#d3f4eb;color:#0c4c44}
+.snap button[aria-pressed=false]:hover{background:#23445c}
+.snap button:focus-visible{outline-color:#f5b857}
+.snap .hour{font-weight:700;font-size:1.14rem;letter-spacing:.15px}
+.snap .sub{font-size:.83rem;font-weight:550}
+.snap .arrow{color:#8facbf;padding:0 7px}
+.note{margin-top:13px;min-height:40px;font-size:.93rem}
+.rule{border-top:1px solid var(--edge);padding:13px 0 0;margin-top:12px}
+.sorter{font-size:.82rem;background:transparent;color:var(--teal);border:0;padding:4px 0;min-height:32px;text-align:right}
+.rows{margin:4px 0 12px;padding:0;list-style:none}
+.rows li{position:relative}
+.rows li+li{border-top:1px solid #e0e8ed}
+.receipt{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:14px;font-size:.96rem;text-align:left;padding:13px 9px 13px 4px;border-radius:6px;border:1px solid transparent;background:none;line-height:1.4;min-height:83px;font-weight:400}
+.receipt[aria-pressed=true]{background:#edf9f6;border-color:#48a691}
+.node{background:#f3f7f9;border:1px solid #cfdee3;border-radius:8px;width:40px;height:39px;display:grid;place-items:center;font-size:.87rem;font-weight:700;color:var(--ink)}
+.receipt[aria-pressed=true] .node{color:white;background:var(--teal);border-color:var(--teal)}
+.receipt .action{font-size:.98rem;font-weight:650;display:block}
+.receipt small{display:block;font-size:.81rem;color:var(--muted);margin:2px 0 0}
+.facts{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:var(--gray);font-size:.83rem}
+.origin{font-weight:600;color:var(--blue)}
+.mark{display:inline-block;font-weight:640;font-size:.74rem;background:var(--ice);color:var(--blue);padding:2px 7px;border-radius:4px}
+.mark.late,.mark.warn{color:var(--amber);background:var(--sand)}
+.mark.copy{background:#e9eff2;color:#516774}
+.cite{font-size:.81rem;color:var(--teal);font-weight:650;white-space:nowrap}
+.summary{margin-top:5px;padding-top:14px;border-top:1px solid var(--edge);font-size:.88rem}
+.summary b{color:var(--ink)}
+.modes{margin:16px 0 13px}
+.modes button{padding:7px 6px;min-height:36px}
+.advice{background:#eff6f8;border-left:3px solid #6692a4;padding:13px 16px;border-radius:0 6px 6px 0;margin-bottom:15px}
+.advice .label{color:#385a70}
+.advice .quote{font-weight:600;color:var(--ink);line-height:1.4}
+.advice p+p{margin-top:7px}
+.advice.replay{border-left-color:#bd7621;background:#fff6e7}
+.advice.replay .label{color:var(--amber)}
+.advice.guide{border-left-color:var(--teal);background:var(--wash)}
+.advice.guide .label{color:var(--teal)}
+.advice button,.refjump{color:var(--teal);border:0;padding:0;min-height:25px;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:.9rem;text-align:left}
+.decision{padding:0;border:0;margin:0;min-width:0}
+.decision legend{font-size:1.03rem;font-weight:650;padding:0;margin-bottom:9px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{display:flex;align-items:center;gap:10px;min-height:53px;padding:11px 10px;font-size:.91rem;line-height:1.3;text-align:left}
+.option:before{content:"";border-radius:50%;background:white;border:1.5px solid #9fb1bb;width:13px;height:13px;flex:0 0 auto}
+.option[aria-pressed=true]{color:var(--teal);background:#e9f7f3;border-color:#47a28f}
+.option[aria-pressed=true]:before{box-shadow:inset 0 0 0 3px white;background:var(--teal);border-color:var(--teal)}
+.pickref{margin:14px 0}
+.pickref label{font-size:.94rem;font-weight:650;display:block;margin-bottom:7px}
+.pickref select{font-weight:450}
+.primary{color:white;background:var(--teal);border-color:var(--teal);min-height:46px;font-size:.96rem}
+.primary:enabled:hover{background:#00554c;color:white;border-color:#00554c}
+.submit{width:100%}
+.nudge{margin-top:9px}
+.result{border-top:1px solid var(--edge);margin-top:16px;padding-top:16px;animation:appear .25s ease-out}
+.result h3{color:var(--teal);font-size:1.15rem}
+.result h3.check{color:var(--amber)}
+.result p{margin-top:8px;font-size:.93rem}
+.result .tools{margin-top:15px;gap:8px}
+.result .tools button{font-size:.88rem;flex-grow:1}
+details{margin-top:16px}
+summary{color:var(--teal);font-size:.89rem;font-weight:600;cursor:pointer}
+details p{margin-top:8px;font-size:.91rem}
+.scope{font-size:.88rem;align-items:flex-start;margin:17px 0 18px;padding:0 2px;display:flex;gap:16px;justify-content:space-between}
+.scope p{max-width:920px}
+.scope .reset{background:none;color:var(--teal);border:none;min-height:32px;padding:1px 0;white-space:nowrap}
+footer{border-top:1px solid #cddade;padding:16px 0 25px;color:var(--muted);font-size:.84rem}
+footer b{color:var(--ink)}
+.sr{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.result{scroll-margin:18px}.summary p{overflow-wrap:anywhere}
+@media(max-width:445px){.pick{grid-template-columns:1fr!important}.pick label{display:grid;grid-template-columns:105px 1fr;align-items:center}.pick .label{margin-bottom:0}.pickref select{font-size:.85rem}}
+.arriving{animation:appear .28s ease-out}
+@keyframes appear{from{transform:translateY(5px);opacity:.24}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important}}
+@media(max-width:1100px){.wrap{width:calc(100% - 44px)}.stream,.assessment{padding:21px 19px}.head{padding-top:20px}.head{display:block}.pick{margin-top:15px;display:flex}.pick label{min-width:185px}.receipt{gap:10px}.snap button{gap:7px}.modes button{font-size:.83rem}}
+@media(max-width:850px){.wrap{width:min(680px,calc(100% - 32px))}.desk{display:block}.assessment{border-left:0;border-top:1px solid var(--edge)}.head{padding:19px 0 16px}.pick{display:grid;grid-template-columns:1fr 1fr}.pick label{min-width:0}.receipt{min-height:75px}.modes button{font-size:.9rem}.nav{min-height:67px}.brand{font-size:1.4rem;gap:8px}.brand svg{width:30px}.stream,.assessment{padding:19px 18px}.note{min-height:auto}.snap button{gap:12px}}
+@media(max-width:600px){#badge{display:none}.wrap{width:calc(100% - 24px)}.brand{font-size:1.29rem}.brand small{font-size:.75rem;margin-top:4px}#language{margin:0;padding:6px 10px;font-size:.83rem}.nav{gap:5px}.head{padding:16px 0}.context{font-size:.92rem}.pick{gap:8px}.pick select{font-size:.85rem;padding-inline:5px}.stream,.assessment{padding:16px 13px}.desk{border-radius:10px}.eyebrow,.label{font-size:.71rem}.receipt{gap:9px;grid-template-columns:35px minmax(0,1fr);padding:12px 3px}.node{width:34px;height:34px;font-size:.8rem}.receipt .action{font-size:.94rem}.cite{display:none}.facts,.receipt small{font-size:.78rem}.snap button{display:grid;align-content:center;gap:3px;padding:7px 2px}.snap .arrow{padding:0 5px}.snap .sub{font-size:.79rem}.snap .hour{font-size:1.06rem}.spread{gap:7px}.scope{display:block}.scope .reset{margin-top:10px}.modes button{font-size:.81rem;padding:7px 4px}.option{font-size:.86rem;padding:8px;gap:7px}.nudge{font-size:.81rem}.advice{padding:12px}.nav .brand{gap:5px}.brand svg{width:26px}.brand small{font-weight:400}footer{gap:6px}.summary .row{gap:7px}}
+@media(max-width:355px){.brand{font-size:1.14rem}.brand small{font-size:.72rem}.stream,.assessment{padding:14px 11px}.pick{grid-template-columns:1fr}.options{grid-template-columns:1fr}.option{min-height:45px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav wrap">
+  <div class="brand">
+   <svg viewBox="0 0 40 46" width="36" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 2 37 9v12c0 11-8 18-17 23C11 39 3 32 3 21V9Z"/>
+    <path stroke="#f2fffc" d="M9 23h5l4-9 5 16 3-7h5"/>
+   </svg>
+   <div>SignalGuard <span>AI</span></div><small>v1.9</small>
+  </div>
+  <div class="nav-right"><div id="badge"></div><button type="button" id="language" lang="zh-HK">繁體中文</button></div>
+ </div>
+</header>
+<noscript>Open the downloaded file in a browser with JavaScript enabled. 請使用已啟用 JavaScript 的瀏覽器開啟下載檔。</noscript>
+<main id="app" class="wrap"></main>
+<div id="announcement" class="sr" role="status" aria-live="polite"></div>
+<footer class="wrap"><b>Adrian Choy &nbsp; / &nbsp; @adrianckc</b><span id="scope"></span></footer>
+<script>(function(){
+'use strict';
+// All records, outcomes and suggestions below are fictional and specific to this demonstration.
+const sources=['IBM QRadar','Microsoft Sentinel','Splunk','Elastic'];
+const t=(en,zh)=>isZh?zh:en;
+const local=data=>data[isZh?1:0];
+let isZh=false;
+const labels={
+ block:['Block only','只有攔截紀錄'],
+ conflict:['Conflicting controls','攔截與放行紀錄矛盾'],
+ gap:['Missing logs','缺少日誌'],
+ activity:['Observed activity','錄得後續活動']
+};
+const cases=[
+ {
+ id:'WEB-07',short:['Portal request','入口網站請求'],title:['Did the block stop this request?','攔截有冇阻止呢個請求？'],
+ intro:['A gateway reported a block on request R-42. Check what the other systems actually saw.','閘道報告已攔截請求 R-42。核對其他系統實際錄到咩。'],
+ cut:['09:05','09:12'],
+ facts:[
+ ['W1','09:01','09:01',0,['Web gateway blocked R-42','網站閘道攔截 R-42'],['Gateway decision G-8','閘道決策 G-8'],'source'],
+ ['W2','09:01','09:02',1,['Forwarded copy of W1','W1 嘅轉送副本'],['Same gateway decision G-8','同一項閘道決策 G-8'],'copy'],
+ ['W3','09:04','09:04',3,['No file writes found','未見檔案寫入紀錄'],['File audit, 09:00–09:04 only','檔案稽核只涵蓋 09:00–09:04'],'source'],
+ ['W4','09:02','09:11',2,['Proxy allowed R-42','代理伺服器放行 R-42'],['Proxy decision P-3, logged separately','獨立記錄嘅代理決策 P-3'],'late']
+ ],
+ views:[
+  {key:'block',cite:'W1',link:'W2',claim:['Two separate gateways stopped R-42. The request was harmless.','兩個獨立閘道都截停咗 R-42，請求無害。'],basis:'W2',pass:false,
+   change:['Three records are available. Do they describe three independent observations?','目前有三條紀錄。佢哋係咪代表三項獨立觀察？'],
+   reason:['W1 records one block. W2 repeats the same decision. W3 covers only file writes during a short window.','W1 記低一次攔截，W2 只係重複同一決策。W3 只涵蓋短時間內嘅檔案寫入。'],
+   limit:['A block does not establish intent or exclude later activity.','單靠攔截無法判斷意圖，亦排除唔到之後有其他活動。'],
+   next:['Ask the web team to trace R-42 in proxy and application records.','請網站團隊喺代理及應用程式紀錄追查 R-42。']},
+  {key:'conflict',cite:'W4',link:'W1',claim:['The gateway block proves that no other control allowed the request.','閘道攔截足以證明其他控制點都無放行。'],basis:'W1',pass:false,
+   change:['A proxy record arrived nine minutes after its event. Compare the two controls.','一條代理紀錄喺事件發生九分鐘後先收到。比較兩個控制點嘅決策。'],
+   reason:['W4 records an allow for R-42. W1 records a block for the same request. W2 adds no independent confirmation.','W4 顯示 R-42 獲放行，W1 就顯示同一請求被攔截。W2 無提供獨立確認。'],
+   limit:['An allow at one control does not prove that the application processed R-42.','其中一個控制點放行，未足以證明應用程式已處理 R-42。'],
+   next:['Ask the web team to trace R-42 across both controls and verify the application outcome.','請網站團隊喺兩個控制點追查 R-42，核實應用程式嘅處理結果。']}
+ ]
+ },
+ {
+ id:'ID-16',short:['Account session','帳戶工作階段'],title:['Was the session actually used?','有人用過呢個工作階段嗎？'],
+ intro:['A sign-in was denied. A separate session may still be active on the same test account.','一次登入被拒絕，但同一個測試帳戶可能仍然有另一個有效工作階段。'],
+ cut:['14:10','14:18'],
+ facts:[
+ ['I1','14:03','14:03',1,['Sign-in attempt denied','登入嘗試被拒絕'],['Identity policy, attempt A-2','身份驗證政策，嘗試 A-2'],'source'],
+ ['I2','14:06','14:06',2,['Session activity logs missing','缺少工作階段活動日誌'],['Collector gap from 14:02 to 14:06','收集器喺 14:02 至 14:06 有缺口'],'source'],
+ ['I3','14:08','14:08',0,['Session end reported','有紀錄指工作階段已結束'],['Origin not verified','原始來源未核實'],'unverified'],
+ ['I4','14:05','14:16',3,['Document opened in session S-6','工作階段 S-6 開啟咗文件'],['Separate application audit source','獨立應用程式稽核來源'],'late']
+ ],
+ views:[
+  {key:'gap',cite:'I2',link:'I3',claim:['The activity log is incomplete. Check the gap before ruling out session use.','活動日誌唔完整。排除工作階段曾經被使用之前，先核對收集情況。'],basis:'I2',pass:true,
+   change:['The collector has a gap. An unverified note reports the end of a session.','收集器有資料缺口。另有未核實嘅紀錄指工作階段已經結束。'],
+   reason:['I2 shows a collection gap. I3 has an unverified origin. A denial in I1 describes one attempt only.','I2 顯示收集缺口，I3 來源未核實。I1 嘅拒絕紀錄只針對一次登入嘗試。'],
+   limit:['Missing records leave session use unresolved. They are different from a completed search with no matches.','缺少紀錄時，未能判斷工作階段有冇被使用。完整搜尋後查無結果係另一回事。'],
+   next:['Ask the identity team to verify the collector window and obtain application audit records.','請身份管理團隊核對收集時段，再查閱應用程式稽核紀錄。']},
+  {key:'activity',cite:'I4',link:'I1',claim:['The denied sign-in means the account could not have accessed any documents.','登入被拒絕，即係呢個帳戶無可能開過任何文件。'],basis:'I1',pass:false,
+   change:['Independent audit data now cover part of the gap. Check the event time as well as arrival.','獨立稽核紀錄而家涵蓋部分缺口。請同時核對事件時間同收到時間。'],
+   reason:['I4 records a document open at 14:05. I1 only covers a denied sign-in. An existing session can explain both.','I4 記錄咗 14:05 開啟文件。I1 只講一次登入被拒絕。原有嘅工作階段可以解釋兩者。'],
+   limit:['Activity is confirmed. Authorisation, identity and impact still need review.','活動已經有紀錄。操作人身份、授權及影響仍然要核實。'],
+   next:['Escalate to the duty analyst to verify who owned S-6 and whether the access was authorised.','交由當值分析員跟進，核實邊個持有 S-6 同存取有冇獲授權。']}
+ ]
+ }
+];
+const modes=['manual','guide','replay'];
+const desks=['mixed','qradar','sentinel','splunk','elastic'];
+const findKeys=['block','conflict','gap','activity'];
+const state={c:0,s:0,profile:0,mode:'replay',byEvent:false,finding:'',ref:'',revealed:false,checked:false};
+const app=document.getElementById('app');
+const lang=document.getElementById('language');
+const byId=id=>document.getElementById(id);
+const announce=txt=>{byId('announcement').textContent=txt};
+const profileName=i=>i===0?t('Mixed SIEMs','混合平台'):sources[i-1];
+const platform=f=>sources[state.profile?state.profile-1:f[3]];
+function node(parent,tag,cls='',txt){
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ if(txt!==undefined)e.textContent=txt;
+ parent.append(e);return e;
+}
+function button(p,id,label,on,cls='',pressed){
+ const b=node(p,'button',cls,label);
+ b.type='button';b.id=id;b.addEventListener('click',on);
+ if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));
+ return b;
+}
+function selector(p,id,title,items,index,handler){
+ const lab=node(p,'label');lab.htmlFor=id;
+ node(lab,'span','label',title);
+ const sel=node(lab,'select');sel.id=id;
+ items.forEach((item,i)=>{const op=node(sel,'option','',item);op.value=String(i);op.selected=i===index});
+ sel.addEventListener('change',()=>handler(Number(sel.value)));
+ return sel;
+}
+function redraw(focus,action){
+ render();const e=byId(focus);
+ if(e)e.focus({preventScroll:true});
+ if(action)announce(action);
+}
+function clearReview(){
+ Object.assign(state,{finding:'',ref:'',checked:false,revealed:false});
+}
+function selectStep(n,focus){
+ state.s=n;clearReview();redraw(focus,local(cases[state.c].views[n].change));
+}
+function showRow(id){
+ const el=byId('row-'+id);
+ el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+}
+function setRef(id,focus){
+ state.ref=id;state.checked=false;
+ redraw(focus,id?t('Cited ','已引用 ')+id:t('No citation selected','未揀引證'));
+}
+function report(){
+ const c=cases[state.c],v=c.views[state.s];
+ const renderText=zh=>{
+  const z=(en,hk)=>zh?hk:en;
+  const pick=x=>x[zh?1:0];
+  const source=state.profile?sources[state.profile-1]:z('Mixed SIEMs','混合平台');
+  const mode=state.mode==='manual'?z('Unaided','自行分析'):state.mode==='guide'?z('Evidence guide','證據提示'):z('Scripted AI example','預設 AI 示例');
+  const a=['SignalGuard AI v1.9   /   Adrian Choy   /   @adrianckc',
+    z('Offline demonstration using synthetic records only.','合成資料離線示範。'),
+    c.id+'   /   '+source+'   /   '+c.cut[state.s]+' UTC   /   '+mode,
+    pick(c.title),'',z('Your review','你嘅判斷')+'   '+pick(labels[state.finding])+'   '+state.ref,
+    z('Reference','參考判斷')+'   '+pick(labels[v.key])+'   '+v.cite,
+    '',pick(v.reason),pick(v.limit),pick(v.next)];
+  if(state.mode==='replay'){
+   a.push('',z('Scripted suggestion','預設建議')+'   '+pick(v.claim)+'   '+v.basis,v.pass?z('Supported within this snapshot.','呢個時間點有證據支持。'):z('Unsupported. Use the evidence review.','證據不足以支持建議，請按證據覆核。'));
+  }
+  a.push('',z('Records available, in arrival order','當時可見嘅紀錄，按收到時間排列'));
+  for(const r of c.facts.slice(0,3+state.s)){
+    a.push(r[0]+'   '+platform(r)+'   '+z('event ','事件 ')+r[1]+z('   received ','   收到 ')+r[2]+' UTC   '+pick(r[4])+'   '+pick(r[5]));
+  }
+  a.push('',z('For human review only. No model ran and no action was taken.','只供人手覆核。無執行模型或任何處置。'));
+  return a.join('\r\n');
+ };
+ const s=renderText(false)+'\r\n\r\n'+renderText(true);
+ const url=URL.createObjectURL(new Blob(['\ufeff',s],{type:'text/plain;charset=utf-8'}));
+ const a=node(document.body,'a');a.href=url;a.download='SignalGuard-'+c.id+'-'+desks[state.profile]+'-'+(state.s+1)+'.txt';
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+ announce(t('Bilingual handover prepared. Check your downloads.','已準備中英文交接摘要，請查看下載位置。'));
+}
+
+const eventFields=['startTime','TimeGenerated','_time','@timestamp'];
+const originFields=['logSource','SourceSystem','sourcetype','event.dataset'];
+function render(){
+ const c=cases[state.c],v=c.views[state.s];
+ const list=c.facts.slice(0,3+state.s);
+ document.documentElement.lang=isZh?'zh-HK':'en';
+ document.title='SignalGuard AI v1.9 · '+t('Offline investigation demo','離線調查示範');
+ lang.textContent=t('繁體中文','English');
+ lang.lang=isZh?'en':'zh-HK';
+ byId('badge').textContent=t('Offline demo','離線示範')+'   /   @adrianckc';
+ byId('scope').textContent=t('Private edition excluded. No live model, network or automated response.','不包含私人完整版。無即時模型、網絡連線或自動處置。');
+ app.replaceChildren();
+ const head=node(app,'div','head');
+ const lead=node(head,'div','lead');
+ node(lead,'div','eyebrow',c.id+'   /   '+t('Synthetic case · Offline','合成案例 · 離線'));
+ node(lead,'h1','',local(c.title)).id='title';
+ node(lead,'p','context',local(c.intro));
+ const picks=node(head,'div','pick');
+ selector(picks,'case',t('Case','案例'),cases.map(x=>local(x.short)),state.c,i=>{
+  state.c=i;selectStep(0,'case');
+ });
+ selector(picks,'profile',t('SIEM view','SIEM 模擬視圖'),desks.map((_,i)=>profileName(i)),state.profile,i=>{
+  state.profile=i;clearReview();redraw('profile',profileName(i));
+ });
+ const desk=node(app,'div','desk');
+ const stream=node(desk,'section','stream');
+ const cap=node(stream,'div','spread streamhead');
+ node(cap,'h2','',t('Evidence timeline','證據時間線'));
+ node(cap,'span','micro',t('Snapshot time · UTC','截點時間 · UTC'));
+ const snap=node(stream,'div','snap');
+ c.cut.forEach((hour,i)=>{
+  if(i)node(snap,'span','arrow','→').setAttribute('aria-hidden','true');
+  const tab=button(snap,'step'+i,'',()=>{if(state.s!==i)selectStep(i,'step'+i)},'',i===state.s);
+  node(tab,'span','hour',hour);
+  node(tab,'span','sub',i?t('Late evidence','遲到證據'):t('Initial review','初步覆核'));
+ });
+ node(stream,'p','note',local(v.change));
+ const bar=node(stream,'div','spread rule');
+ node(bar,'div','label',list.length+t(' records · select one to cite',' 條紀錄 · 揀一條引用'));
+ button(bar,'sort',state.byEvent?t('By event time ⇅','按事件時間 ⇅'):t('By arrival ⇅','按收到時間 ⇅'),()=>{
+  state.byEvent=!state.byEvent;
+  redraw('sort',state.byEvent?t('Sorted by event time','按事件時間排列'):t('Sorted by arrival','按收到時間排列'));
+ },'sorter',state.byEvent).title=t('Switch between event and arrival order','切換事件時間及收到時間排序');
+ const rows=node(stream,'ol','rows');
+ const sorted=state.byEvent?list.slice().sort((a,b)=>a[1].localeCompare(b[1])):list;
+ for(const r of sorted){
+  const id=r[0],typ=r[6],active=id===state.ref;
+  const li=node(rows,'li',typ==='late'?'arriving':'');
+  const b=button(li,'row-'+id,'',()=>setRef(id,'row-'+id),'receipt',active);
+  node(b,'span','node',id);
+  const body=node(b,'span','record'),info=node(body,'span','facts');
+  node(info,'span','origin',platform(r));
+  node(info,'span','',t('Event ','事件 ')+r[1]);
+  if(typ==='copy')node(info,'span','mark copy',t('Copy','副本'));
+  if(typ==='late')node(info,'span','mark late',t('Late','遲到'));
+  if(typ==='unverified')node(info,'span','mark warn',t('Unverified','待核實'));
+  node(body,'span','action',local(r[4]));
+  node(body,'small','',local(r[5])+' · '+t('Received ','收到 ')+r[2]);
+  node(b,'span','cite',active?t('Cited ✓','已引用 ✓'):t('Cite','引用'));
+  b.setAttribute('aria-label',t('Cite ','引用 ')+id+' · '+[platform(r),r[1],local(r[4]),local(r[5]),r[2]].join(' · '));
+ }
+ const details=node(stream,'details','summary');
+ node(details,'summary','',t('How do these SIEM views differ?','四個 SIEM 視圖有咩分別？'));
+ node(details,'p','',t('Each view maps the same fictional records to a different set of field labels. The originating event is unchanged. A forwarded copy still counts once.','視圖用唔同欄位名稱顯示同一組虛構紀錄。事件來源保持不變，轉送副本同原始紀錄只計一次。'));
+ for(const r of sorted){
+  const i=state.profile?state.profile-1:r[3];
+  const sample=node(details,'p','micro');
+  node(sample,'b','',r[0]+' · '+sources[i]+'  ');
+  node(sample,'span','',eventFields[i]+' = '+r[1]+'  /  '+originFields[i]+' = '+['gateway','gateway','file-audit','proxy','identity','collector','note','app-audit'][Number(r[0][1])-1+4*state.c]);
+ }
+ node(details,'p','micro',t('Illustrative fields only. No native export or API is required.','欄位只供示範，毋須原生匯出檔或 API。'));
+ const assessment=node(desk,'section','assessment');
+ node(assessment,'h2','',t('Analyst review','分析員覆核'));
+ const panel=node(assessment,'div','switch modes');
+ modes.forEach((m,i)=>{
+  const txt=[t('Unaided','自行分析'),t('Evidence guide','證據提示'),t('AI example','AI 示例')][i];
+  button(panel,m,txt,()=>{
+   if(state.mode===m)return;
+   state.mode=m;state.revealed=false;state.checked=false;
+   redraw(m,txt);
+  },'',state.mode===m);
+ });
+ const advice=node(assessment,'div','advice '+state.mode);
+ if(state.mode==='manual'){
+  node(advice,'div','label',t('Independent review','獨立覆核'));
+  node(advice,'p','',t('Use only records available at this time. Choose the strongest finding and cite its most direct source.','只用當時已收到嘅紀錄。揀最有證據支持嘅判斷，引用最直接嘅來源。'));
+ }else if(state.mode==='guide'){
+  node(advice,'div','label',t('Evidence guide · No AI','證據提示 · 無 AI'));
+  node(advice,'p','',local(v.reason));
+  button(advice,'source',t('Inspect ','查看 ')+v.cite+' ↗',()=>showRow(v.cite));
+ }else{
+  node(advice,'div','label',t('Scripted suggestion · No live AI','預設建議 · 無即時 AI'));
+  node(advice,'p','quote',local(v.claim));
+  const ln=node(advice,'div','row');
+  button(ln,'basis',t('Cites ','引用 ')+v.basis+' ↗',()=>showRow(v.basis));
+  const reveal=button(ln,'challenge',state.revealed?t('Hide check','收起核對結果'):t('Check this claim','核對呢個說法'),()=>{
+   state.revealed=!state.revealed;
+   redraw('challenge',state.revealed?local(v.reason):t('Check hidden','已收起核對結果'));
+  });
+  reveal.setAttribute('aria-expanded',String(state.revealed));
+  if(state.revealed){
+   node(advice,'p','quote',v.pass?t('Supported with limits','有條件支持'):t('Unsupported by the evidence','欠缺證據支持')).id='verdict';
+   node(advice,'p','',local(v.reason));
+   node(advice,'p','',local(v.limit));
+   button(advice,'compare',t('Compare ','對照 ')+v.cite+t(' with ',' 同 ')+v.link+' ↗',()=>showRow(v.cite));
+  }
+ }
+
+ const field=node(assessment,'fieldset','decision');
+ node(field,'legend','',t('What does the evidence support?','證據支持邊一項判斷？'));
+ const ops=node(field,'div','options');
+ for(const key of findKeys){
+  button(ops,'choice-'+key,local(labels[key]),()=>{
+   state.finding=key;state.checked=false;redraw('choice-'+key,local(labels[key]));
+  },'option',state.finding===key);
+ }
+ const refpick=node(assessment,'div','pickref');
+ selector(refpick,'ref',t('Most direct supporting record','最直接嘅佐證'),[t('Choose a record…','選擇紀錄…'),...list.map(r=>r[0]+' · '+local(r[4]))],list.findIndex(r=>r[0]===state.ref)+1,i=>setRef(i?list[i-1][0]:'','ref'));
+ const go=button(assessment,'submit',t('Review my decision','覆核我嘅判斷'),()=>{
+  state.checked=true;redraw('feedback');
+  byId('feedback').parentElement.scrollIntoView({block:'nearest'});
+ },'primary submit');
+ go.disabled=!(state.finding&&state.ref);
+ if(!state.checked)node(assessment,'p','nudge micro',t('Choose a finding and a citation. The reference review explains what to check next.','揀一個判斷同一條引證，參考覆核會解釋下一步要查咩。'));
+ if(state.checked){
+  const result=node(assessment,'div','result');
+  const ok=state.finding===v.key,right=state.ref===v.cite;
+  const feedback=node(result,'h3',ok&&right?'':'check',!ok?t('Revisit your finding','請再核對判斷'):!right?t('Right finding, check the source','判斷正確，請再核對來源'):t('Finding and citation match','判斷同引證一致'));
+  feedback.id='feedback';feedback.tabIndex=-1;
+  const ref=node(result,'p');
+  node(ref,'b','',t('Reference · ','參考判斷 · ')+local(labels[v.key])+'  ');
+  button(ref,'reference',v.cite+' ↗',()=>showRow(v.cite),'refjump');
+  node(result,'p','',local(v.reason));
+  node(result,'p','',local(v.limit));
+  const next=node(result,'p');
+  node(next,'b','',t('Next step  ','下一步  '));
+  node(next,'span','',local(v.next));
+  const tools=node(result,'div','row tools');
+  button(tools,'export',t('Save bilingual handover','儲存中英文交接摘要'),report);
+  button(tools,'next',!state.s?t('See late evidence →','查看遲到證據 →'):t('Switch case →','轉到另一宗案例 →'),()=>{
+   if(state.s){state.c=1-state.c;selectStep(0,'case')}else selectStep(1,'step1');
+   byId('title').scrollIntoView({block:'start'});
+  },'primary');
+ }
+ const scope=node(app,'div','scope');
+ node(scope,'p','',t('IBM QRadar, Microsoft Sentinel, Splunk and Elastic are simulated with synthetic records. You decide what needs follow-up. This demo cannot close cases or change systems.','IBM QRadar、Microsoft Sentinel、Splunk 同 Elastic 都只用合成資料模擬。跟進決定由人負責。示範無法結案或更改系統。'));
+ button(scope,'reset',t('Reset demo','重設示範'),()=>{
+  Object.assign(state,{c:0,s:0,profile:0,mode:'replay',byEvent:false});clearReview();
+  redraw('case',t('Reset complete','已重設'));window.scrollTo(0,0);
+ },'reset');
+}
+lang.addEventListener('click',()=>{isZh=!isZh;redraw('language',t('English','繁體中文'))});
+render();
+})();
+</script>
+</body>
+</html>
