@@ -1,4 +1,4 @@
-# SignalGuard AI v1.9 · Portfolio demonstration
+# SignalGuard AI v1.10 · Portfolio demonstration
 
 Copyright © 2026 Adrian Choy (@adrianckc). All rights reserved.
 

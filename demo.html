@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fhBGWj13IrYiC5Q97WymocQ5EpVaUjd0v5DwiC/K6TI='; style-src 'sha256-3GWE+7IcH3RBTQFl/85SoyfS1dUBPunZn2XEzrlmBlA='; img-src 'none'; font-src 'none'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDBlQFzRdSmJJBRGA+oRwULuACVqjBBEEJUr/U6GmBQ='; style-src 'sha256-3GWE+7IcH3RBTQFl/85SoyfS1dUBPunZn2XEzrlmBlA='; img-src 'none'; font-src 'none'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SignalGuard AI v1.9 · Offline investigation demo</title>
+<title>SignalGuard AI v1.10 · Offline investigation demo</title>
 <style>:root{color-scheme:light;--navy:#10273b;--ink:#132f42;--gray:#4d6272;--muted:#596e7c;--edge:#d3dfe3;--back:#f1f5f6;--teal:#00695e;--wash:#e3f4ef;--amber:#794307;--sand:#fdf1dc;--blue:#25547e;--ice:#eaf2fa;--white:#fff;font:16px/1.46 "Segoe UI",system-ui,"Microsoft JhengHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 body{margin:0;background:var(--back)}
@@ -145,7 +145,7 @@ footer b{color:var(--ink)}
     <path d="M20 2 37 9v12c0 11-8 18-17 23C11 39 3 32 3 21V9Z"/>
     <path stroke="#f2fffc" d="M9 23h5l4-9 5 16 3-7h5"/>
    </svg>
-   <div>SignalGuard <span>AI</span></div><small>v1.9</small>
+   <div>SignalGuard <span>AI</span></div><small>v1.10</small>
   </div>
   <div class="nav-right"><div id="badge"></div><button type="button" id="language" lang="zh-HK">繁體中文</button></div>
  </div>
@@ -271,7 +271,7 @@ function report(){
   const pick=x=>x[zh?1:0];
   const source=state.profile?sources[state.profile-1]:z('Mixed SIEMs','混合平台');
   const mode=state.mode==='manual'?z('Unaided','自行分析'):state.mode==='guide'?z('Evidence guide','證據提示'):z('Scripted AI example','預設 AI 示例');
-  const a=['SignalGuard AI v1.9   /   Adrian Choy   /   @adrianckc',
+  const a=['SignalGuard AI v1.10   /   Adrian Choy   /   @adrianckc',
     z('Offline demonstration using synthetic records only.','合成資料離線示範。'),
     c.id+'   /   '+source+'   /   '+c.cut[state.s]+' UTC   /   '+mode,
     pick(c.title),'',z('Your review','你嘅判斷')+'   '+pick(labels[state.finding])+'   '+state.ref,
@@ -300,7 +300,7 @@ function render(){
  const c=cases[state.c],v=c.views[state.s];
  const list=c.facts.slice(0,3+state.s);
  document.documentElement.lang=isZh?'zh-HK':'en';
- document.title='SignalGuard AI v1.9 · '+t('Offline investigation demo','離線調查示範');
+ document.title='SignalGuard AI v1.10 · '+t('Offline investigation demo','離線調查示範');
  lang.textContent=t('繁體中文','English');
  lang.lang=isZh?'en':'zh-HK';
  byId('badge').textContent=t('Offline demo','離線示範')+'   /   @adrianckc';
