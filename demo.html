@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KdNEoYtgUFyoczt/FDS8UHmWYpZHpHrAJrLIf4WRW1U='; style-src 'sha256-JUblRJfEoo5JKHHK5EqcIETMYyc+z4pKyVs0nGBQ53M='; img-src 'none'; font-src 'none'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fhBGWj13IrYiC5Q97WymocQ5EpVaUjd0v5DwiC/K6TI='; style-src 'sha256-3GWE+7IcH3RBTQFl/85SoyfS1dUBPunZn2XEzrlmBlA='; img-src 'none'; font-src 'none'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignalGuard AI v1.9 · Offline investigation demo</title>
 <style>:root{color-scheme:light;--navy:#10273b;--ink:#132f42;--gray:#4d6272;--muted:#596e7c;--edge:#d3dfe3;--back:#f1f5f6;--teal:#00695e;--wash:#e3f4ef;--amber:#794307;--sand:#fdf1dc;--blue:#25547e;--ice:#eaf2fa;--white:#fff;font:16px/1.46 "Segoe UI",system-ui,"Microsoft JhengHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -126,6 +126,15 @@ footer b{color:var(--ink)}
 @media(max-width:850px){.wrap{width:min(680px,calc(100% - 32px))}.desk{display:block}.assessment{border-left:0;border-top:1px solid var(--edge)}.head{padding:19px 0 16px}.pick{display:grid;grid-template-columns:1fr 1fr}.pick label{min-width:0}.receipt{min-height:75px}.modes button{font-size:.9rem}.nav{min-height:67px}.brand{font-size:1.4rem;gap:8px}.brand svg{width:30px}.stream,.assessment{padding:19px 18px}.note{min-height:auto}.snap button{gap:12px}}
 @media(max-width:600px){#badge{display:none}.wrap{width:calc(100% - 24px)}.brand{font-size:1.29rem}.brand small{font-size:.75rem;margin-top:4px}#language{margin:0;padding:6px 10px;font-size:.83rem}.nav{gap:5px}.head{padding:16px 0}.context{font-size:.92rem}.pick{gap:8px}.pick select{font-size:.85rem;padding-inline:5px}.stream,.assessment{padding:16px 13px}.desk{border-radius:10px}.eyebrow,.label{font-size:.71rem}.receipt{gap:9px;grid-template-columns:35px minmax(0,1fr);padding:12px 3px}.node{width:34px;height:34px;font-size:.8rem}.receipt .action{font-size:.94rem}.cite{display:none}.facts,.receipt small{font-size:.78rem}.snap button{display:grid;align-content:center;gap:3px;padding:7px 2px}.snap .arrow{padding:0 5px}.snap .sub{font-size:.79rem}.snap .hour{font-size:1.06rem}.spread{gap:7px}.scope{display:block}.scope .reset{margin-top:10px}.modes button{font-size:.81rem;padding:7px 4px}.option{font-size:.86rem;padding:8px;gap:7px}.nudge{font-size:.81rem}.advice{padding:12px}.nav .brand{gap:5px}.brand svg{width:26px}.brand small{font-weight:400}footer{gap:6px}.summary .row{gap:7px}}
 @media(max-width:355px){.brand{font-size:1.14rem}.brand small{font-size:.72rem}.stream,.assessment{padding:14px 11px}.pick{grid-template-columns:1fr}.options{grid-template-columns:1fr}.option{min-height:45px}}
+
+.review-handoff{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;border:1px solid var(--edge);border-left:3px solid var(--teal);border-radius:7px;padding:12px;margin:12px 0;background:#f4faf8}
+.review-selection{min-width:0;flex:1}
+.review-selection .label{margin-bottom:2px}
+.review-citation{font-size:.93rem;font-weight:650;color:var(--ink);overflow-wrap:break-word}
+.review-selection p{margin-top:3px}
+.review-jump{white-space:normal;font-size:.88rem;color:var(--teal);border-color:#a2c8bd}
+#analyst-review-heading{scroll-margin-top:14px}
+@media(max-width:600px){.review-handoff{align-items:stretch;flex-direction:column}.review-jump{width:100%}}
 </style>
 </head>
 <body>
@@ -346,6 +355,15 @@ function render(){
   node(b,'span','cite',active?t('Cited ✓','已引用 ✓'):t('Cite','引用'));
   b.setAttribute('aria-label',t('Cite ','引用 ')+id+' · '+[platform(r),r[1],local(r[4]),local(r[5]),r[2]].join(' · '));
  }
+ const progress=node(stream,'div','review-handoff');
+ const selection=node(progress,'div','review-selection');
+ node(selection,'span','label',t('Review progress','覆核進度'));
+ node(selection,'div','review-citation',t('Citation: ','引證：')+(state.ref||t('None','未選'))).id='progress-ref';
+ node(selection,'p','micro',state.finding?t('Finding selected. Review it against the evidence.','已揀判斷，請按證據核對。'):t('Choose a finding in analyst review.','請於分析員覆核選擇判斷。'));
+ button(progress,'review-jump',t('Go to analyst review →','前往分析員覆核 →'),()=>{
+  const target=byId('analyst-review-heading');
+  target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+ },'review-jump');
  const details=node(stream,'details','summary');
  node(details,'summary','',t('How do these SIEM views differ?','四個 SIEM 視圖有咩分別？'));
  node(details,'p','',t('Each view maps the same fictional records to a different set of field labels. The originating event is unchanged. A forwarded copy still counts once.','視圖用唔同欄位名稱顯示同一組虛構紀錄。事件來源保持不變，轉送副本同原始紀錄只計一次。'));
@@ -357,7 +375,8 @@ function render(){
  }
  node(details,'p','micro',t('Illustrative fields only. No native export or API is required.','欄位只供示範，毋須原生匯出檔或 API。'));
  const assessment=node(desk,'section','assessment');
- node(assessment,'h2','',t('Analyst review','分析員覆核'));
+ const reviewHeading=node(assessment,'h2','',t('Analyst review','分析員覆核'));
+ reviewHeading.id='analyst-review-heading';reviewHeading.tabIndex=-1;
  const panel=node(assessment,'div','switch modes');
  modes.forEach((m,i)=>{
   const txt=[t('Unaided','自行分析'),t('Evidence guide','證據提示'),t('AI example','AI 示例')][i];
